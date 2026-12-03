@@ -207,15 +207,15 @@ Emotion-CPT 46 passed
   原来只有 `portal-`（带横杠）⇒ `portal.service` 自己匹配不上
   ⇒ 它此前**连镜像里都没有** ⇒ **完全没有备份**（2026-10-25 已修）
 
-### 8.2 10 个「无归属」单元纳入真相源（2026-10-25）
+### 8.2 「无归属」单元纳入真相源（2026-10-25）
 
-`dsh-*` / `league-*` / `portal*` 这 10 个此前既不在真相源、也没有 `# owner:` 声明
+`dsh-*` / `portal*` 这 6 个此前既不在真相源、也没有 `# owner:` 声明
 ⇒ 门禁 `check_unit_paths` 的双向对账**看不见它们** ⇒ 「仓外的运维知识」。
 
 ⇒ 现已纳入（线上补 `# owner:` 首行 + 真相源 + `_MANAGED` 扩前缀）：
 
 ```
-✅ systemd unit 一致（31 个：cpt 5、dsh 2、emotion-core 15、emotion-cpt 1、league 3、portal 5）
+✅ systemd unit 一致（27 个：cpt 5、dsh 1、emotion-core 15、emotion-cpt 1、portal 5）
 ```
 
 ⇒ 教训：**把单元纳入真相源 = 门禁开始看它 ⇒ 此前藏着的坑会一次性冒出来**

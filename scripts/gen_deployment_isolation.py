@@ -215,7 +215,6 @@ def _unit_of_pid(ss_line: str) -> str:
 #: 端口 → 单元（静态兜底；真相源里没有 unit 的那些项目）
 _PORT_OWNER = {
     "8099": "portal（其它项目）",
-    "8077": "jc 看板（其它项目）",
     "8021": "dsh-bridge（其它项目）",
     "3080": "dsh-web（其它项目）",
 }

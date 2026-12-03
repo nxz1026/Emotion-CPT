@@ -211,7 +211,7 @@ monkeypatch 打在壳上失效 / 属性访问式引用（`ir.SHARES_PER_LOT`）�
 ### 5.1 现状（真机实测）
 
 `/etc/nginx/sites-enabled/dsh-web` **已经是统一入口**：
-`/cpt/`→8010 · `/emotion/`→8098 · `/dashboard/`→门户 8099 · `/dashboard/jc/`→8077 · `/bridge/`→8021。
+`/cpt/`→8010 · `/emotion/`→8098 · `/dashboard/`→门户 8099 · `/bridge/`→8021。
 门户 `DSH/portal/app.py:799-800` 里**「CPT 看板」「Emotion Core」按钮已存在**。
 
 ⇒ **本阶段不是"造入口"，是"把入口纳入治理 + 补上真正缺的那块"。**

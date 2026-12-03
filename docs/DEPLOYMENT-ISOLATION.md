@@ -33,10 +33,9 @@ Emotion-CPT 是**真相源的宿主**，但**不是所有作业/单元的 owner*
 | owner | 个数 | 单元 |
 |---|---|---|
 | **cpt** | 5 | `cpt-dashboard-ashare.service`、`cpt-dashboard-ashare.timer`、`cpt-dashboard.service`、`cpt-intraday-collect.service`、`cpt-intraday-collect.timer` |
-| **dsh** | 2 | `dsh-bridge.service`、`dsh-web.service` |
+| **dsh** | 1 | `dsh-web.service` |
 | **emotion-core** | 15 | `emotion-core-daily.service`、`emotion-core-daily.timer`、`emotion-core-dash.service`、`emotion-core-pool.service`、`emotion-core-pool.timer`、`emotion-core-report.service`、`emotion-core-report.timer`、`emotion-core-strategy.service`、`emotion-core-strategy.timer`、`emotion-core-watchdog.service`、`emotion-core-watchdog.timer`、`emotion-intraday.service`、`emotion-lab-web.service`、`emotion-lab.service`、`emotion-lab.timer` |
 | **emotion-cpt** | 1 | `emotion-cpt-web.service` |
-| **league** | 3 | `league-daily-predict.service`、`league-daily-predict.timer`、`league-web.service` |
 | **portal** | 5 | `portal-sync-units.service`、`portal-sync-units.timer`、`portal-systemd-action.service`、`portal-systemd-action.timer`、`portal.service` |
 
 ### 2.2 crontab 作业
@@ -93,13 +92,10 @@ Emotion-CPT 是**真相源的宿主**，但**不是所有作业/单元的 owner*
 | `127.0.0.1:8010` | cpt-dashboard |
 | `127.0.0.1:8092` | emotion-cpt-web |
 | `127.0.0.1:8091` | emotion-lab-web |
-| `127.0.0.1:8077` | league-web |
 | `127.0.0.1:8099` | portal |
 
 ### 5.2 nginx 的 location → 后端
 
-| `/dashboard/jc/static/` | `http://127.0.0.1:8077/static/` |
-| `/dashboard/jc/api/` | `http://127.0.0.1:8077/api/` |
 | `/dashboard/` | `http://127.0.0.1:8099/` |
 | `/cpt/api/` | `http://127.0.0.1:8010/api/` |
 | `/emotion/` | `http://127.0.0.1:8098/` |
