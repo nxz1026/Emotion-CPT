@@ -156,7 +156,6 @@ def _page(title: str, body: str, prefix: str = "") -> bytes:
 <div class="topbar">
   <div class="brand">NDORACLE <span>监控中心</span></div>
   <div class="nav">
-    <a href="/ops/"><span class="tag">系统监控</span> Beszel</a>
     <a href="/dsh/">DeepSeek Harness</a>
     <a href="/">Portal 业务探活</a>
     <a href="{escape(prefix or '/')}" class="active">Emotion-CPT</a>
