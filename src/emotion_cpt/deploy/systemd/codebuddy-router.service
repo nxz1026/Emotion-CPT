@@ -1,0 +1,26 @@
+# owner: portal
+[Unit]
+Description=CodeBuddy 反代路由器（固定 127.0.0.1:58990 → 自动发现实例端口）
+Documentation=file:///home/ubuntu/DSH/portal/deploy/codebuddy_router/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/DSH/portal/deploy/codebuddy_router
+# --foreground：不 fork，systemd 才能追踪进程并 Restart。
+# --fixed-port 58793：systemd 托管的 codebuddy-web.service 的固定端口，优先选它；
+#   它挂了再退回端口池 / 会话索引里发现的其他实例。
+ExecStart=/usr/bin/python3 /home/ubuntu/DSH/portal/deploy/codebuddy_router/router.py --foreground --listen 127.0.0.1:58990 --fixed-port 58793
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+# 只读 ~/.codebuddy 的端口池与会话索引，不写盘 ⇒ 不加 ProtectHome（会连带
+# 把 WorkingDirectory 变成只读，反而容易踩 ENOENT 的坑，见 dsh-bridge 同类教训）。
+
+[Install]
+WantedBy=multi-user.target
