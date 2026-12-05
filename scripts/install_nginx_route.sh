@@ -138,10 +138,9 @@ echo "✅ 已 reload（没有 restart）"
 # ── 校验：装没装、有没有重复 ──
 echo "  线上 location："
 grep -nE "^\s*location /(ecpt|dsh)/" "$NGINX_SITE" | sed 's/^/    /'
-code=$(curl -sk -o /dev/null -w '%{http_code}' "https://140.83.62.161${PREFIX}" || echo 000)
+code=$(curl -s -o /dev/null -w '%{http_code}' "https://shegong.me${PREFIX}" || echo 000)
 echo "    ${PREFIX} → ${code}（期望 401 = 已注册且要鉴权）"
 if [[ "$code" != "401" && "$code" != "403" ]]; then
   echo "❌ ${PREFIX} 返回 ${code}，期望 401/403" >&2
   exit 1
 fi
-

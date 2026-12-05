@@ -33,7 +33,8 @@ from emotion_cpt.web.facade import NGINX_PREFIX
 SNIPPET_DIR = pathlib.Path(__file__).resolve().parents[1].parent.parent / "deploy" / "nginx"
 
 #: 公网入口（真机探测用；CI 里没有网络 ⇒ 跳过）
-PUBLIC_BASE = "https://140.83.62.161"
+# ⚠️ 2026-12-05：入口切到域名 shegong.me（LE 证书；IP 140.83.62.161 已 301 退场）
+PUBLIC_BASE = "https://shegong.me"
 
 
 def _snippets() -> list[pathlib.Path]:
